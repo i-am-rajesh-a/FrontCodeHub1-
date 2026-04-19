@@ -68,10 +68,12 @@ export default function Workspace() {
 
   // Load problem
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       setLoading(true);
       try {
         const { data } = await api.get(`/problems/${id}`);
+        if (cancelled) return;
         setProblem(data);
         // Restore draft or fall back to starter
         const saved = storageKey ? localStorage.getItem(storageKey) : null;
@@ -92,12 +94,20 @@ export default function Workspace() {
           setJs(data.starter_code.js ?? "");
         }
       } catch (e) {
-        toast.error("Problem not found");
-        navigate("/problems");
+        if (cancelled) return;
+        if (e?.response?.status === 404) {
+          toast.error("Problem not found");
+          navigate("/problems");
+        } else {
+          toast.error("Could not load problem. Please retry.");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -338,34 +348,36 @@ export default function Workspace() {
   return (
     <div className="h-[calc(100vh-3.5rem)] md:h-[calc(100vh-4rem)] flex flex-col">
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-2 px-3 md:px-6 h-12 border-b border-border/70 bg-background/80 backdrop-blur">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center justify-between gap-2 px-3 md:px-6 h-12 border-b border-border/70 bg-background/80 backdrop-blur flex-shrink-0">
+        <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate("/problems")}
             data-testid="workspace-back-button"
-            className="h-8 px-2 text-muted-foreground hover:text-foreground"
+            className="h-8 px-2 text-muted-foreground hover:text-foreground flex-shrink-0"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
-            Problems
+            <span className="hidden sm:inline">Problems</span>
           </Button>
-          <div className="h-5 w-px bg-border" />
-          <span className="text-xs text-muted-foreground font-mono">#{problem.order}</span>
+          <div className="h-5 w-px bg-border hidden sm:block flex-shrink-0" />
+          <span className="text-xs text-muted-foreground font-mono hidden sm:inline flex-shrink-0">#{problem.order}</span>
           <span className="font-display text-sm md:text-base font-semibold truncate" data-testid="workspace-problem-title">
             {problem.title}
           </span>
-          <DifficultyBadge difficulty={problem.difficulty} />
-          <span className="hidden md:inline-flex items-center gap-1 text-xs text-primary font-medium">
+          <div className="flex-shrink-0">
+            <DifficultyBadge difficulty={problem.difficulty} />
+          </div>
+          <span className="hidden lg:inline-flex items-center gap-1 text-xs text-primary font-medium flex-shrink-0">
             <Trophy className="h-3.5 w-3.5" /> {problem.points} pts
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <Button
             variant="ghost"
             size="sm"
             onClick={resetCode}
-            className="h-8"
+            className="h-8 hidden sm:inline-flex"
             data-testid="workspace-reset-button"
           >
             <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
