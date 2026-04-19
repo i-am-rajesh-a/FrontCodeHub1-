@@ -1,0 +1,58 @@
+[
+  {
+    "content": "Phase 2: Install dependencies (Monaco, framer-motion, markdown)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Update index.css and App.css with design tokens",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Update public/index.html with Google Fonts",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build backend - models, auth, database, seed data",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build backend - problems, submissions, leaderboard, profile APIs",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build frontend - shared components (Navbar, AuthProvider, routing)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build frontend - Landing, Login, Register pages",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build frontend - Problems list with filters",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build frontend - Problem workspace (Monaco + iframe + console + tests)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Build frontend - Profile & Leaderboard pages",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Seed problems and badges into MongoDB",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Test iframe sandbox evaluation manually via screenshot",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: All user stories covered in Development and testing",
+    "status": "in_progress"
+  },
+  {
+    "content": "Phase 2: End-to-End Testing using Testing Agent",
+    "status": "in_progress"
+  }
+]
