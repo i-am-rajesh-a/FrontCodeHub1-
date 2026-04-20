@@ -1,62 +1,34 @@
 [
   {
-    "content": "Phase 2: Install dependencies (Monaco, framer-motion, markdown)",
-    "status": "completed"
+    "content": "Phase 4: Backend - Add admin role, admin CRUD endpoints for problems",
+    "status": "in_progress"
   },
   {
-    "content": "Phase 2: Update index.css and App.css with design tokens",
-    "status": "completed"
+    "content": "Phase 4: Backend - Add solutions gallery endpoint + activity heatmap endpoint",
+    "status": "pending"
   },
   {
-    "content": "Phase 2: Update public/index.html with Google Fonts",
-    "status": "completed"
+    "content": "Phase 4: Backend - Add 12 more problems to seed",
+    "status": "pending"
   },
   {
-    "content": "Phase 2: Build backend - models, auth, database, seed data",
-    "status": "completed"
+    "content": "Phase 4: Frontend - ThemeContext + light theme tokens + navbar toggle",
+    "status": "pending"
   },
   {
-    "content": "Phase 2: Build backend - problems, submissions, leaderboard, profile APIs",
-    "status": "completed"
+    "content": "Phase 4: Frontend - Admin page (problems table + create/edit)",
+    "status": "pending"
   },
   {
-    "content": "Phase 2: Build frontend - shared components (Navbar, AuthProvider, routing)",
-    "status": "completed"
+    "content": "Phase 4: Frontend - Solutions gallery in workspace (post-solve)",
+    "status": "pending"
   },
   {
-    "content": "Phase 2: Build frontend - Landing, Login, Register pages",
-    "status": "completed"
+    "content": "Phase 4: Frontend - Activity heatmap component on profile",
+    "status": "pending"
   },
   {
-    "content": "Phase 2: Build frontend - Problems list with filters",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: Build frontend - Problem workspace (Monaco + iframe + console + tests)",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: Build frontend - Profile & Leaderboard pages",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: Seed problems and badges into MongoDB",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: Test iframe sandbox evaluation manually via screenshot",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: Fix workspace toolbar responsiveness and direct URL handling",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: All user stories covered in Development and testing",
-    "status": "completed"
-  },
-  {
-    "content": "Phase 2: End-to-End Testing using Testing Agent",
-    "status": "completed"
+    "content": "Phase 4: Test all new features with testing agent",
+    "status": "pending"
   }
 ]
